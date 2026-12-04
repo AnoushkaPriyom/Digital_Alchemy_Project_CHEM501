@@ -30,6 +30,6 @@ DisplayPostureData(roll_values_acc, roll_data, filename)
 from DisplayPostureCalibrationDataFunction import DisplayPostureCalibrationData
 DisplayPostureCalibrationData()
 
-#doesnt work yet 
-# from GyroscopeGraphFunction import GyroscopeGraph
-# GyroscopeGraph(gyr_data)
+#This reads the gyroscope data and makes a graph
+from gyro_graph import GyroscopeGraph
+GyroscopeGraph(gyr_data)
