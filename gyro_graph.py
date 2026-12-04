@@ -1,4 +1,3 @@
-print(gyr_data.head())
 def GyroscopeGraph(gyr_data):
     #Graph of the gyroscope data
     import matplotlib.pyplot as plt
