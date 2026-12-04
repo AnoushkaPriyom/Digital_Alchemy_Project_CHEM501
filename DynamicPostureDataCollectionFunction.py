@@ -119,8 +119,6 @@ def DynamicPostureDataCollection(filename, collection_duration):
     gyr_data = pd.DataFrame(data_tableGyr[:reading_countGyr, :], columns=column_titlesGyr)
     # Display the accelerometer data table
     gyr_data
-
-    print(gyr_data.head())
     
     acc_data.to_csv(filename +'_acc_' + str(len(acc_data)) + '.csv') #used this to record the calibration readings
     gyr_data.to_csv(filename +'_gyr_' + str(len(gyr_data)) + '.csv') 
