@@ -1,0 +1,35 @@
+#This code collects accelerometer and gyroscope measurements from the Nicla Sense ME and sends the measurements from the Arduino MKR WiFi 1010 using MQTT. 
+
+#Install paho-mqtt if not installed already.
+#pip install paho-mqtt
+
+#SET FILENAME AND COLLECTION DURATION BEFORE RUNNING THE CODE.
+
+#This is the main function with code that will request and collect the accelerometer and gyroscope data from Arduino. 
+from DynamicPostureDataCollectionFunction import DynamicPostureDataCollection
+
+#Set the filename. This will be used to save the raw accelerometer and gyroscope data in a csv file.
+filename = 'test_10'
+#Set how many readings to collect (1 reading per second).
+collection_duration = 10
+body_part = 'neck'
+#maybe delete? #notes = 'sitting on chair, gyroscope readings, just below knee'
+#Run function and collect accelerometer and gyroscope data. 
+acc_data, gyr_data = DynamicPostureDataCollection(filename, collection_duration)
+
+#From the collected accelerometer data, the roll angle in degrees will be calculated using RollCalculationFunction. Output is saved in a csv file.
+from RollCalculationFunction import RollCalculation
+roll_data, roll_values_acc = RollCalculation(acc_data, filename)
+roll_data
+
+#This function will display the roll values in a scatter plot, with time on the x axis and roll ange on the y axis. Posture category is determined by previously calculated roll values in the calibration data.
+from DisplayPostureDataFunction import DisplayPostureData
+DisplayPostureData(roll_values_acc, roll_data, filename)
+
+#This function can be used to display the calibration data. Running this code is not necessary for the main code to run, can be commented out.
+from DisplayPostureCalibrationDataFunction import DisplayPostureCalibrationData
+DisplayPostureCalibrationData()
+
+#doesnt work yet 
+# from GyroscopeGraphFunction import GyroscopeGraph
+# GyroscopeGraph(gyr_data)
