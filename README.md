@@ -25,5 +25,12 @@ This code is designed to collect accelerometer and gyroscope data from a Nicla S
 6. paho-mqtt
 
 ## INSTRUCTIONS
-Use the Dynamic
- 
+1. Use the DynamicPostureMonitor.py file to run the code. This code uses all the other functions found in the other files. 
+
+2. Upload the DynamicPostureMonitor.ino code to the Arduino and ensure the Arduino_secrets.h file is updated with the relevant details for WiFi connection. 3. Connect the Arduino to a battery.
+4. Before running the code, attach the Arduino box to the top of the spine (back of the neck), the pelvis (lower back) or the leg with strong tape before running the Python code from the DynamicPostureMonitor.py code.
+
+5. Before running the code in DynamicPostureMonitor.py, update the filename and the collection duration and all other suggested metadata.
+6. Run the code.
+
+All the collected data will be stored in accordingly named .csv files, plots saved as .png files and data and metadata stored in the SQL database.
