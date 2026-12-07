@@ -32,5 +32,5 @@ DisplayPostureCalibrationData()
 
 #This reads the gyroscope data and makes a graph
 from gyro_graph import GyroscopeGraph
-GyroscopeGraph(gyr_data, filename)
+GyroscopeGraph(gyr_data)
 
