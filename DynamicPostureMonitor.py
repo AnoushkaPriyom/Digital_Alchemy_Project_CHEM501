@@ -19,8 +19,8 @@ acc_data, gyr_data = DynamicPostureDataCollection(filename, collection_duration)
 
 #From the collected accelerometer data, the roll angle in degrees will be calculated using RollCalculationFunction. Output is saved in a csv file.
 from RollCalculationFunction import RollCalculation
-roll_data, roll_values_acc = RollCalculation(acc_data, filename)
-roll_data
+roll_data = RollCalculation(acc_data, filename)
+roll_values_acc = roll_data['Roll (degrees)'].values
 
 #This function will display the roll values in a scatter plot, with time on the x axis and roll ange on the y axis. Posture category is determined by previously calculated roll values in the calibration data.
 from DisplayPostureDataFunction import DisplayPostureData
@@ -32,4 +32,5 @@ DisplayPostureCalibrationData()
 
 #This reads the gyroscope data and makes a graph
 from gyro_graph import GyroscopeGraph
-GyroscopeGraph(gyr_data)
+GyroscopeGraph(gyr_data, filename)
+
