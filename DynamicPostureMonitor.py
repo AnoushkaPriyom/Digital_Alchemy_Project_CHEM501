@@ -12,8 +12,10 @@ from DynamicPostureDataCollectionFunction import DynamicPostureDataCollection
 filename = 'test_10'
 #Set how many readings to collect (1 reading per second).
 collection_duration = 10
-body_part = 'neck'
-#maybe delete? #notes = 'sitting on chair, gyroscope readings, just below knee'
+# Set the body part that the Arduino is attached to. 'neck', 'leg' or 'pelvis'.
+body_part = 'neck' 
+#Add the posture category. 'measurement' for measured data, 'perfect', 'ok' or 'bad' for calibration data.
+posture = 'measurement' 
 #Run function and collect accelerometer and gyroscope data. 
 acc_data, gyr_data = DynamicPostureDataCollection(filename, collection_duration)
 
