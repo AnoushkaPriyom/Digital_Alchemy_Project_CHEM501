@@ -16,7 +16,7 @@ def DisplayPostureCalibrationData():
     ax2 = fig.add_subplot(111)
     ax2.scatter(perfect_posture_data['Time (ms)'], perfect_posture_data['Roll (degrees)'], c='green')
     ax2.scatter(ok_posture_data['Time (ms)'], ok_posture_data['Roll (degrees)'], c='orange')
-    ax2.scatter(bad_posture_data['Time (ms)'], bad_posture_data['Roll (degrees)'], c='violet')
+    ax2.scatter(bad_posture_data['Time (ms)'], bad_posture_data['Roll (degrees)'], c='magenta')
     plt.xlabel('Time (ms)')
     plt.ylabel('Roll (degrees)')
     plt.legend(['Perfect Posture', 'Ok Posture', 'Bad Posture'])
