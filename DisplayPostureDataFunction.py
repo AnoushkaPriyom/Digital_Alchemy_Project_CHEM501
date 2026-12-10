@@ -86,6 +86,15 @@ def DisplayPostureData(roll_values_acc, roll_data, filename):
             extra_bad_time.append(roll_data['Time (ms)'].iloc[i])
             extra_bad_roll.append(roll_values_acc[i])
 
+    #calculate the amount of readings in each category as a percentage.
+    total = len(roll_values_acc)
+    percentage_leaning_back = (len(leaning_back_roll) / total) * 100
+    percentage_extra_perfect = (len(extra_perfect_roll) / total) * 100
+    percentage_perfect = (len(perfect_roll) / total) * 100
+    percentage_ok = (len(ok_roll) / total) * 100
+    percentage_bad = (len(bad_roll) / total) * 100
+    percentage_extra_bad = (len(extra_bad_roll) / total) * 100
+    
     #plotting the data in a scatter plot to display the data.
     fig = plt.figure(figsize=(12, 6))
     ax = fig.add_subplot(111)
@@ -96,6 +105,10 @@ def DisplayPostureData(roll_values_acc, roll_data, filename):
     ax.scatter(ok_time, ok_roll, c='orange', label='OK')
     ax.scatter(bad_time, bad_roll, c='magenta', label='Bad')
     ax.scatter(extra_bad_time, extra_bad_roll, c='purple', label='Extra bad')
+
+    #display the percentage of data in each posture category by adding text to the figure. 0.5,0.01 determine the placement of the message. 'f"Leaning back...etc' plots a string of text. '.1F' adds percentage value to 1 decimal point. 'ha=' is the horizontal alignment. 
+    plt.figtext(0.5, 0.01,f"Leaning Back: {percentage_leaning_back:.1f}%  Extra Perfect: {percentage_extra_perfect:.1f}%  Perfect: {percentage_perfect:.1f}%  OK: {percentage_ok:.1f}%  Bad: {percentage_bad:.1f}%  Extra Bad: {percentage_extra_bad:.1f}%",ha='center', fontsize=9)
+    
     #adding the axis labels and legend.
     plt.xlabel('Time (ms)')
     plt.ylabel('Roll (degrees)')
