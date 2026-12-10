@@ -1,4 +1,4 @@
-#This code can be used to display the calibration data which creates categories for posture monitoring. Previosuly collected ccelerometer data stored in csv files is used. Files can be swapped to accomodate the individual who's posture is being monitored.
+#This code can be used to display the calibration data which creates categories for posture monitoring. Previosuly collected accelerometer data stored in csv files is used. Files can be swapped to accomodate the individual who's posture is being monitored.
 #This code is a bonus feature and not neccesary for the main code to run.
 import pandas as pd
 import matplotlib.pyplot as plt
