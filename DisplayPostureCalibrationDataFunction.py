@@ -2,6 +2,7 @@
 #This code is a bonus feature and not neccesary for the main code to run.
 import pandas as pd
 import matplotlib.pyplot as plt
+import numpy as np
 
 def DisplayPostureCalibrationData(): #Displays the NECK calibration data (perfect, ok and bad posture).
 
@@ -13,12 +14,36 @@ def DisplayPostureCalibrationData(): #Displays the NECK calibration data (perfec
     #Plotting the data in a scatter plot to show the differences in roll values for perfect, ok and bad posture. Colour coding is used for clarity.
     fig = plt.figure(figsize=(12, 6))
 
+    #calculating the slope and intercept for all 3 sets of data using np.polyfit. '1' is used to plot a straight linear line.
+    perfect_slope,perfect_intercept = np.polyfit(perfect_posture_data['Time (ms)'], perfect_posture_data['Roll (degrees)'],1)
+    ok_slope, ok_intercept = np.polyfit(ok_posture_data['Time (ms)'], ok_posture_data['Roll (degrees)'],1)
+    bad_slope, bad_intercept = np.polyfit(bad_posture_data['Time (ms)'], bad_posture_data['Roll (degrees)'],1)
+
+    #Add the data to the plot.
     ax2 = fig.add_subplot(111)
     ax2.scatter(perfect_posture_data['Time (ms)'], perfect_posture_data['Roll (degrees)'], c='green')
     ax2.scatter(ok_posture_data['Time (ms)'], ok_posture_data['Roll (degrees)'], c='orange')
     ax2.scatter(bad_posture_data['Time (ms)'], bad_posture_data['Roll (degrees)'], c='magenta')
+    
+    #plot the lines of best fit using y=mx+c.
+    ax2.plot(perfect_posture_data['Time (ms)'], perfect_slope * perfect_posture_data['Time (ms)'] + perfect_intercept, c='green')
+    ax2.plot(ok_posture_data['Time (ms)'],ok_slope * ok_posture_data['Time (ms)']+ ok_intercept, c='orange')
+    ax2.plot(bad_posture_data['Time (ms)'],bad_slope * bad_posture_data['Time (ms)']+ bad_intercept, c='magenta')
+
+    #use the numpy corrcoef to calculate the correlation coefficent, then square it (**2) to get R squared (coefficient of determination) value.
+    perfect_r_squared = np.corrcoef(perfect_posture_data['Time (ms)'], perfect_posture_data['Roll (degrees)'])[0,1]**2
+    ok_r_squared = np.corrcoef(ok_posture_data['Time (ms)'], ok_posture_data['Roll (degrees)'])[0,1]**2
+    bad_r_squared = np.corrcoef(bad_posture_data['Time (ms)'], bad_posture_data['Roll (degrees)'])[0,1]**2
+
+    #Plot the equations of each line on the plot. 'f'' is used to plot as a string of text. '.2e', '.4f' are used to show number of decimal points. transform=ax2.transAxes plots the equations on the actual plot. Colour is also set.
+    plt.text(0.02, 0.20, f'Perfect: y = {perfect_slope:.2e}x + {perfect_intercept:.2f}, R² = {perfect_r_squared:.4f}', transform=ax2.transAxes, color='green')
+    plt.text(0.02, 0.35, f'OK: y = {ok_slope:.2e}x + {ok_intercept:.4f}, R² = {ok_r_squared:.4f}', transform=ax2.transAxes, color='orange')
+    plt.text(0.02, 0.75, f'Bad: y = {bad_slope:.2e}x + {bad_intercept:.4f}, R² = {bad_r_squared:.4f}', transform=ax2.transAxes, color='magenta')
+
+    
+    #Add labels and legend to the plot, and save it as a .png file.
     plt.xlabel('Time (ms)')
     plt.ylabel('Roll (degrees)')
-    plt.legend(['Perfect Posture', 'Ok Posture', 'Bad Posture'])
+    plt.legend(['Perfect Posture', 'Ok Posture', 'Bad Posture'],loc='lower right', bbox_to_anchor=(1, 0.30)) #bbox_to_anchor is used to fine-tune the location of the legend to not block the plotted points.
     plt.savefig('PostureCalibrationData.png', dpi=200, bbox_inches='tight')
 
