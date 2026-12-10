@@ -3,7 +3,7 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
-def DisplayPostureCalibrationData():
+def DisplayPostureCalibrationData(): #Displays the NECK calibration data (perfect, ok and bad posture).
 
     #Reading the csv files that contain the already calculated roll values.
     perfect_posture_data = pd.read_csv('./CalibrationDataRoll/ROLL_CALIBRATION_PERFECT_200.csv', index_col=0) 
