@@ -44,6 +44,6 @@ def DisplayPostureCalibrationData(): #Displays the NECK calibration data (perfec
     #Add labels and legend to the plot, and save it as a .png file.
     plt.xlabel('Time (ms)', fontsize=15)
     plt.ylabel('Roll (degrees)', fontsize=15)
-    plt.legend(['Perfect Posture', 'Ok Posture', 'Bad Posture'],fontsize=15, loc='lower right', bbox_to_anchor=(1, 0.30)) #bbox_to_anchor is used to fine-tune the location of the legend to not block the plotted points.
+    plt.legend(['Perfect Posture', 'Ok Posture', 'Bad Posture'],fontsize=15, loc='lower right', bbox_to_anchor=(1, 0.20)) #bbox_to_anchor is used to fine-tune the location of the legend to not block the plotted points.
     plt.savefig('PostureCalibrationData.png', dpi=200, bbox_inches='tight')
 
