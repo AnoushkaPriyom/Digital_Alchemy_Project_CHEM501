@@ -107,12 +107,12 @@ def DisplayPostureData(roll_values_acc, roll_data, filename):
     ax.scatter(extra_bad_time, extra_bad_roll, c='purple', label='Extra bad')
 
     #display the percentage of data in each posture category by adding text to the figure. 0.5,0.01 determine the placement of the message. 'f"Leaning back...etc' plots a string of text. '.1F' adds percentage value to 1 decimal point. 'ha=' is the horizontal alignment. 
-    plt.figtext(0.5, 0.01,f"Leaning Back: {percentage_leaning_back:.1f}%  Extra Perfect: {percentage_extra_perfect:.1f}%  Perfect: {percentage_perfect:.1f}%  OK: {percentage_ok:.1f}%  Bad: {percentage_bad:.1f}%  Extra Bad: {percentage_extra_bad:.1f}%",ha='center', fontsize=9)
+    plt.figtext(0.5, -0.01,f"Leaning Back: {percentage_leaning_back:.1f}%  Extra Perfect: {percentage_extra_perfect:.1f}%  Perfect: {percentage_perfect:.1f}%  OK: {percentage_ok:.1f}%  Bad: {percentage_bad:.1f}%  Extra Bad: {percentage_extra_bad:.1f}%",ha='center', fontsize=15)
     
     #adding the axis labels and legend.
-    plt.xlabel('Time (ms)')
-    plt.ylabel('Roll (degrees)')
-    plt.legend()
+    plt.xlabel('Time (ms)',fontsize=15)
+    plt.ylabel('Roll (degrees)',fontsize=15)
+    plt.legend(loc='upper left',fontsize=11)
     plt.savefig(filename + '_acc_' + str(len(roll_data)) + '.png', dpi=200, bbox_inches='tight') #saving the plot to store it safely in the file for viewing.
     #plt.show() #this can be uncommented to display the plot, but will affect which data is displayed after the main code is run.
     return
