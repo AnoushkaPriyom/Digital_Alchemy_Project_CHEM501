@@ -36,9 +36,9 @@ def DisplayPostureCalibrationData(): #Displays the NECK calibration data (perfec
     bad_r_squared = np.corrcoef(bad_posture_data['Time (ms)'], bad_posture_data['Roll (degrees)'])[0,1]**2
 
     #Plot the equations of each line on the plot. 'f'' is used to plot as a string of text. '.2e', '.4f' are used to show number of decimal points. transform=ax2.transAxes plots the equations on the actual plot. Colour is also set.
-    plt.text(0.02, 0.20, f'Perfect: y = {perfect_slope:.2e}x + {perfect_intercept:.2f}, R² = {perfect_r_squared:.4f}', transform=ax2.transAxes, color='green', fontsize=17)
-    plt.text(0.02, 0.35, f'OK: y = {ok_slope:.2e}x + {ok_intercept:.4f}, R² = {ok_r_squared:.4f}', transform=ax2.transAxes, color='orange', fontsize=17)
-    plt.text(0.02, 0.75, f'Bad: y = {bad_slope:.2e}x + {bad_intercept:.4f}, R² = {bad_r_squared:.4f}', transform=ax2.transAxes, color='magenta', fontsize=17)
+    plt.text(0.02, 0.20, f'Perfect: y = {perfect_slope:.2e}x + {perfect_intercept:.2f}, R² = {perfect_r_squared:.4f}', transform=ax2.transAxes, color='green', fontsize=15)
+    plt.text(0.02, 0.35, f'OK: y = {ok_slope:.2e}x + {ok_intercept:.4f}, R² = {ok_r_squared:.4f}', transform=ax2.transAxes, color='orange', fontsize=15)
+    plt.text(0.02, 0.75, f'Bad: y = {bad_slope:.2e}x + {bad_intercept:.4f}, R² = {bad_r_squared:.4f}', transform=ax2.transAxes, color='magenta', fontsize=15)
 
     
     #Add labels and legend to the plot, and save it as a .png file.
