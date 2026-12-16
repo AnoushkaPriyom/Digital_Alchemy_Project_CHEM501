@@ -79,4 +79,24 @@ To clone the repository:
 
 - **Neck:** Perfect, OK and bad posture gave clearly different tilt angles.
 - **Leg:** Moving 2.5% of the time in perfect posture, 35.5% in OK and 80% in bad (moving = faster than 10°/s). Walking and sitting were easy to tell apart.
-- **Pelvis:** The angle jumps whenever the position was shifted or adjusted. 
+- **Pelvis:** The angle jumps whenever the position was shifted or adjusted.
+
+## Frequently Asked Questions
+
+1. **The DynamicPostureMonitor.py code is running, but data is not being collected. Why?** <br />
+
+If one sees:
+```
+Starting data collection:
+Collecting data 20 seconds
+```
+but no data is being collected, check that the Arduino is connected to the WiFi source. Once connected to WiFi, data collection should proceed:
+```
+Starting data collection:
+Collecting data 20 seconds
+Accelerometer reading 1 received: [   0.  -19. 4092.  134.]
+Gyroscope reading 1 received: [0. 0. 0. 1.]
+Accelerometer reading 2 received: [1019.  -16. 4093.  136.]
+Gyroscope reading 2 received: [1.019e+03 0.000e+00 0.000e+00 1.000e+00]
+```
+
