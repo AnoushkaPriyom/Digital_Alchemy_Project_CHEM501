@@ -39,6 +39,14 @@ conda install conda-forge::paho-mqtt
 
 ```
 
+**Downloading the code:** <br />
+The code can either be downloaded from the GitHub page as a ZIP, or the repository cloned.
+To clone the repository:
+1. Within GitHub Desktop, select File>Clone Repository
+2. Select URL
+3. Copy and paste the link to the GitHub repository (https://github.com/AnoushkaPriyom/Digital_Alchemy_Project_CHEM501.git) and select a folder to store it in.
+4. Press Clone
+
 ## Files
 
 | File | What it does |
@@ -55,7 +63,7 @@ conda install conda-forge::paho-mqtt
 
 ## Instructions
 
-1. **Upload** `DynamicPostureMonitor.ino` to the MKR, then connect it to a battery.
+1. **Upload** `DynamicPostureMonitor.ino` to the MKR, then connect it to a battery and make sure a WiFi source is available. WiFi details will need to be added to an arduino_secrets.h file and stored in the same folder as the DynamicPostureMonitor.ino file.
 2. **Attach** the box firmly to the neck, pelvis or leg (vertical, wire pointing up). Tape may be used.
 3. **Setup** the SQL Database by running the `dynamicSQL.ipynb` file. 
 4. **Record:** set `filename` and `collection_duration` (readings, 1 per second) in `DynamicPostureMonitor.py`, then run `python3 DynamicPostureMonitor.py` in the terminal. Alternatively, a Jupyter notebook can be used to run the code.
