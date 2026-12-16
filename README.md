@@ -4,7 +4,7 @@ Digital_Alchemy_Project_CHEM501
 
 **Group:** Anoushka Priyom, Laura Kownacka
 
-A wearable posture monitor. A Nicla Sense ME sensor on the neck, pelvis or leg measures tilt (accelerometer) and rotation speed (gyroscope). An Arduino MKR WiFi 1010 sends the readings to Python over MQTT. Python saves them as CSV files, stores them in an SQLite database, and plots the results.
+A wearable posture monitor. A Nicla Sense ME sensor on the neck, pelvis or leg measures roll (accelerometer) and rotation speed (gyroscope). An Arduino MKR WiFi 1010 sends the readings to Python over MQTT. Python saves them as CSV files, stores them in an SQLite database, and plots the results.
 
 ////
 Sensor → Arduino → MQTT → Python → CSV → SQLite database → graphs
@@ -46,7 +46,7 @@ conda install conda-forge::paho-mqtt
 | `DynamicPostureMonitor/DynamicPostureMonitor.ino` | Arduino code: reads the sensors and sends the data |
 | `DynamicPostureMonitor.py` | **Main file.** Records data and makes the neck and gyro graphs |
 | `DynamicPostureDataCollectionFunction.py` | Collects data over MQTT and saves CSV files |
-| `RollCalculationFunction.py` | Turns accelerometer data into a tilt angle |
+| `RollCalculationFunction.py` | Turns accelerometer data into a roll angle |
 | `DisplayPosture...Function.py`, `gyro_graph.py` | Neck and gyroscope graphs |
 | `dynamicSQL.ipynb` | Builds the SQLite database from the CSV files |
 | `posture_graphs.py` | Leg and pelvis graphs from the database |
@@ -56,9 +56,9 @@ conda install conda-forge::paho-mqtt
 ## Instructions
 
 1. **Upload** `DynamicPostureMonitor.ino` to the MKR, then connect it to a battery.
-2. **Attach** the box firmly to the neck, pelvis or leg (vertical, wire pointing up).
+2. **Attach** the box firmly to the neck, pelvis or leg (vertical, wire pointing up). Tape may be used.
 3. **Setup** the SQL Database by running the `dynamicSQL.ipynb` file. 
-4. **Record:** set `filename` and `collection_duration` (readings, 1 per second) in `DynamicPostureMonitor.py`, then run `python3 DynamicPostureMonitor.py` in the terminal. 
+4. **Record:** set `filename` and `collection_duration` (readings, 1 per second) in `DynamicPostureMonitor.py`, then run `python3 DynamicPostureMonitor.py` in the terminal. Alternatively, a Jupyter notebook can be used to run the code.
 5. **Database:** add the new recording to `dynamicSQL.ipynb` and click **Run All**. This makes `DynamicPostureData.db` (a metadata table plus accelerometer, gyroscope and roll tables, linked by `experiment_id`).
 6. **Adding a new recording**
 - Move the new CSV files (`_acc_`, `_gyr_` and `ROLL_`) into `data_recorded/`.
