@@ -45,10 +45,11 @@ Sensor → Arduino → MQTT → Python → CSV → SQLite database → graphs
 ## Instructions
 
 1. **Upload** `DynamicPostureMonitor.ino` to the MKR, then connect it to a battery.
-2. **Attach** the box firmly to the neck, pelvis or leg (vertical, wire pointing up).
-3. **Record:** set `filename` and `collection_duration` (readings, 1 per second) in `DynamicPostureMonitor.py`, then run `python3 DynamicPostureMonitor.py`.
-4. **Database:** add the new recording to `dynamicSQL.ipynb` and click **Run All**. This makes `DynamicPostureData.db` (a metadata table plus accelerometer, gyroscope and roll tables, linked by `experiment_id`).
-5. **Graphs:** run `python3 posture_graphs.py`, `python3 gyro_graph.py`, `python3 DisplayPostureDataFunction.py` .
+2. **Setup** Run the SQL Database by running the `dynamicSQL.ipynb file`. 
+3. **Attach** the box firmly to the neck, pelvis or leg (vertical, wire pointing up).
+4. **Record:** set `filename` and `collection_duration` (readings, 1 per second) in `DynamicPostureMonitor.py`, then run `python3 DynamicPostureMonitor.py`.
+5. **Database:** add the new recording to `dynamicSQL.ipynb` and click **Run All**. This makes `DynamicPostureData.db` (a metadata table plus accelerometer, gyroscope and roll tables, linked by `experiment_id`).
+6. **Graphs:** run `python3 posture_graphs.py`, `python3 gyro_graph.py`, `python3 DisplayPostureDataFunction.py` .
    
 ## Results
 
