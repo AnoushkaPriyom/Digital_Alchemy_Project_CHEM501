@@ -55,4 +55,4 @@ Sensor → Arduino → MQTT → Python → CSV → SQLite database → graphs
 
 - **Neck:** Perfect, OK and bad posture gave clearly different tilt angles.
 - **Leg:** Moving 2.5% of the time in perfect posture, 35.5% in OK and 80% in bad (moving = faster than 10°/s). Walking and sitting were easy to tell apart.
-- **Pelvis:** The angle jumps here as I shifted position. 
+- **Pelvis:** The angle jumps whenever the position was shifted or adjusted. 
