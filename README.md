@@ -21,12 +21,23 @@ Sensor → Arduino → MQTT → Python → CSV → SQLite database → graphs
 - ArduinoMqttClient
 
 **Required Python libraries**
-- matplotlib.pyplot
-- ipython-sql
-- sqlite
+- matplotlib
+- numpy
+- SQlite
 - pandas
-- openpyxl
 - paho-mqtt
+
+**Create a new conda environment using the following commands in Anaconda Prompt:**
+```bash
+conda create -n Dynamic_posture_monitor
+
+conda activate Dynamic_posture_monitor
+
+conda install python pandas matplotlib numpy SQLite
+
+conda install conda-forge::paho-mqtt
+
+```
 
 ## Files
 
