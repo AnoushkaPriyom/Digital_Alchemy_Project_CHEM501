@@ -5,11 +5,29 @@ CHEM501 – Digital Alchemy Project
 
 **Group:** Anoushka Priyom, Laura Kownacka
 
-A wearable posture monitor. A **Nicla Sense ME** sensor on the neck, pelvis or leg measures tilt (accelerometer) and rotation speed (gyroscope). An **Arduino MKR WiFi 1010** sends the readings to **Python** over **MQTT**. Python saves them as CSV files, stores them in an **SQLite database**, and plots the results.
+A wearable posture monitor. A Nicla Sense ME sensor on the neck, pelvis or leg measures tilt (accelerometer) and rotation speed (gyroscope). An Arduino MKR WiFi 1010 sends the readings to Python over MQTT. Python saves them as CSV files, stores them in an SQLite database, and plots the results.
 
-```
+////
 Sensor → Arduino → MQTT → Python → CSV → SQLite database → graphs
-```
+////
+
+# Setup
+
+**Required Arduino boards and libraries**
+Arduino Mbed OS Nicla Board
+Arduino SAMD Boards
+Arduino_BHY2
+Arduino_BHY2Host
+WiFiNINA
+ArduinoMqttClient
+
+**Required Python libraries**
+matplotlib.pyplot
+ipython-sql
+sqlite
+pandas
+openpyxl
+paho-mqtt
 
 ## Files
 
