@@ -1,37 +1,45 @@
 # Digital_Alchemy_Project_CHEM501
 CHEM501 – Digital Alchemy Project
 
-Group members names:
-Anoushka Priyom,
-Laura Kownacka
-### Introduction
-This code is designed to collect accelerometer and gyroscope data from a Nicla Sense ME and communicate this data through Arduino MKR WiFi 1010 and MQTT to be processed and displayed in Python. This data is processed to display patterns in posture and movement. Data is visualised using plots, stored in .csv files and metadata stored in SQL databases. This project aims to achieve FAIR practice.
+# CHEM501 – Dynamic Posture Monitor
 
- ### Setup
- #### Required Arduino boards and libraries
-1. Arduino Mbed OS Nicla Board
-2. Arduino SAMD Boards
-3. Arduino_BHY2
-4. Arduino_BHY2Host
-5. WiFiNINA
-6. ArduinoMqttClient
+**Group:** Anoushka Priyom, Laura Kownacka
 
-#### Required Python libraries
-1. matplotlib.pyplot
-2. ipython-sql
-3. sqlite
-4. pandas
-5. openpyxl
-6. paho-mqtt
+A wearable posture monitor. A **Nicla Sense ME** sensor on the neck, pelvis or leg measures tilt (accelerometer) and rotation speed (gyroscope). An **Arduino MKR WiFi 1010** sends the readings to **Python** over **MQTT**. Python saves them as CSV files, stores them in an **SQLite database**, and plots the results.
 
-## INSTRUCTIONS
-1. Use the DynamicPostureMonitor.py file to run the code. This code uses all the other functions found in the other files. 
+```
+Sensor → Arduino → MQTT → Python → CSV → SQLite database → graphs
+```
 
-2. Upload the DynamicPostureMonitor.ino code to the Arduino and ensure the arduino_secrets.h file is updated with the relevant details for WiFi connection.
-3. Connect the Arduino to a battery.
-4. Before running the code, attach the Arduino box to the top of the spine (back of the neck), the pelvis (lower back) or the leg with strong tape before running the Python code from the DynamicPostureMonitor.py code. Ensure the Arduino box is vertical and that the wire is pointing upwards.
+## Files
 
-5. Before running the code in DynamicPostureMonitor.py, update the filename and the collection duration and all other suggested metadata.
-6. Run the code.
+| File | What it does |
+|---|---|
+| `DynamicPostureMonitor/DynamicPostureMonitor.ino` | Arduino code: reads the sensors and sends the data |
+| `DynamicPostureMonitor.py` | **Main file.** Records data and makes the neck and gyro graphs |
+| `DynamicPostureDataCollectionFunction.py` | Collects data over MQTT and saves CSV files |
+| `RollCalculationFunction.py` | Turns accelerometer data into a tilt angle |
+| `DisplayPosture...Function.py`, `gyro_graph.py` | Neck and gyroscope graphs |
+| `dynamicSQL.ipynb` | Builds the SQLite database from the CSV files |
+| `posture_graphs.py` | Leg and pelvis graphs from the database |
+| `CalibrationDataRoll/`, `data_recorded/` | Recorded data |
 
-All the collected data will be stored in accordingly named .csv files, plots saved as .png files and data and metadata stored in the SQL database.
+## Setup
+
+- **Arduino libraries:** Arduino_BHY2, Arduino_BHY2Host, WiFiNINA, ArduinoMqttClient
+- **Python:** `pip install numpy pandas matplotlib paho-mqtt jupyter`
+- Create `DynamicPostureMonitor/arduino_secrets.h` with `SECRET_SSID`, `SECRET_PASS` and `SECRET_SERVER` (WiFi name, password, MQTT broker). Don't upload it to GitHub.
+
+## Instructions
+
+1. **Upload** `DynamicPostureMonitor.ino` to the MKR, then connect it to a battery.
+2. **Attach** the box firmly to the neck, pelvis or leg (vertical, wire pointing up).
+3. **Record:** set `filename` and `collection_duration` (readings, 1 per second) in `DynamicPostureMonitor.py`, then run `python3 DynamicPostureMonitor.py`.
+4. **Database:** add the new recording to `dynamicSQL.ipynb` and click **Run All**. This makes `DynamicPostureData.db` (a metadata table plus accelerometer, gyroscope and roll tables, linked by `experiment_id`).
+5. **Graphs:** run `python3 posture_graphs.py`.
+
+## Results
+
+- **Neck:** perfect, OK and bad posture gave clearly different tilt angles.
+- **Leg:** moving 2.5% of the time in perfect posture, 35.5% in OK and 80% in bad (moving = faster than 10°/s). Walking and sitting were easy to tell apart.
+- **Pelvis:** the sensor slipped, so the data was unreliable.
