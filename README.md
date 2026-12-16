@@ -14,20 +14,20 @@ Sensor → Arduino → MQTT → Python → CSV → SQLite database → graphs
 # Setup
 
 **Required Arduino boards and libraries**
-Arduino Mbed OS Nicla Board
-Arduino SAMD Boards
-Arduino_BHY2
-Arduino_BHY2Host
-WiFiNINA
-ArduinoMqttClient
+- Arduino Mbed OS Nicla Board
+- Arduino SAMD Boards
+- Arduino_BHY2
+- Arduino_BHY2Host
+- WiFiNINA
+- ArduinoMqttClient
 
 **Required Python libraries**
-matplotlib.pyplot
-ipython-sql
-sqlite
-pandas
-openpyxl
-paho-mqtt
+- matplotlib.pyplot
+- ipython-sql
+- sqlite
+- pandas
+- openpyxl
+- paho-mqtt
 
 ## Files
 
@@ -42,11 +42,6 @@ paho-mqtt
 | `posture_graphs.py` | Leg and pelvis graphs from the database |
 | `CalibrationDataRoll/`, `data_recorded/` | Recorded data |
 
-## Setup
-
-- **Arduino libraries:** Arduino_BHY2, Arduino_BHY2Host, WiFiNINA, ArduinoMqttClient
-- **Python:** `pip install numpy pandas matplotlib paho-mqtt jupyter`
-- Create `DynamicPostureMonitor/arduino_secrets.h` with `SECRET_SSID`, `SECRET_PASS` and `SECRET_SERVER` (WiFi name, password, MQTT broker). Don't upload it to GitHub.
 
 ## Instructions
 
