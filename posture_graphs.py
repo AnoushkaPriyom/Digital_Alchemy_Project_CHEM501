@@ -116,6 +116,32 @@ def MovementGraph(perfect_id, ok_id, bad_id, body_part, moving_limit=10):
     plt.show()
 
 
+def MovementBarChart(perfect_id, ok_id, bad_id, body_part, moving_limit=10):
+    names = ['Perfect', 'OK', 'Bad']
+    colours = ['green', 'orange', 'red']
+    percents = []
+
+    for experiment_id in [perfect_id, ok_id, bad_id]:
+        speed = TotalSpeed(LoadGyro(experiment_id))
+        percent_moving = (speed > moving_limit).sum() / len(speed) * 100
+        percents.append(percent_moving)
+
+    fig = plt.figure(figsize=(8, 6))
+    ax = fig.add_subplot(111)
+    ax.bar(names, percents, color=colours)
+
+    for i in range(len(percents)):
+        ax.text(i, percents[i] + 2, str(round(percents[i], 1)) + '%', ha='center', fontsize=16, fontweight='bold')
+
+    ax.set_ylim(0, 100)
+    ax.set_xlabel('Sitting posture', fontsize=14)
+    ax.set_ylabel('Time leg was moving (%)', fontsize=14)
+    ax.set_title(body_part + ': how much the leg moved in each posture', fontsize=16)
+    ax.tick_params(labelsize=14)
+    plt.savefig(body_part + '_movement_bar.png', dpi=200, bbox_inches='tight')
+    plt.show()
+
+
 def LegMovementVsSitting(movement_file, sitting_file):
     movement = pd.read_csv(movement_file)
     sitting = pd.read_csv(sitting_file)
@@ -145,3 +171,4 @@ if __name__ == '__main__':
     MovementGraph('perfect_leg', 'OK_leg', 'BAD_leg', 'leg')
     LegMovementVsSitting('CalibrationDataRoll/leg_knee_movement_2026-12-03_21-20.csv',
                          'CalibrationDataRoll/leg_knee_sitting_2026-12-03_21-57.csv')
+    MovementBarChart('perfect_leg', 'OK_leg', 'BAD_leg', 'leg')
