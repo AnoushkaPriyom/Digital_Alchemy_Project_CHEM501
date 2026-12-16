@@ -36,3 +36,9 @@ DisplayPostureCalibrationData()
 from gyro_graph import GyroscopeGraph
 GyroscopeGraph(gyr_data)
 
+#This makes the leg and pelvis graphs from the data saved in the SQL database.
+from posture_graphs import CalibrationGraph, MovementBarChart, LegMovementVsSitting
+CalibrationGraph('Perfect_pelvic_position', 'OK_pelvic_position', 'BAD_pelvic_position', 'pelvis')
+MovementBarChart('perfect_leg', 'OK_leg', 'BAD_leg', 'leg')
+LegMovementVsSitting('CalibrationDataRoll/leg_knee_movement_2026-12-03_21-20.csv',
+                     'CalibrationDataRoll/leg_knee_sitting_2026-12-03_21-57.csv')
