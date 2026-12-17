@@ -47,18 +47,31 @@ To clone the repository:
 3. Copy and paste the link to the GitHub repository (https://github.com/AnoushkaPriyom/Digital_Alchemy_Project_CHEM501.git) and select a folder to store it in.
 4. Press Clone
 
+## How to run each file
+
+```bash
+python3 DynamicPostureMonitor.py
+python3 DynamicPostureDataCollectionFunction.py
+python3 RollCalculationFunction.py
+python3 DisplayPostureDataFunction.py
+python3 DisplayPostureCalibrationDataFunction.py
+python3 gyro_graph.py
+python3 posture_graphs.py
+jupyter notebook dynamicSQL.ipynb
+```
+
 ## Files
 
-| File | What it does | How to run |
-|---|---|---|
-| `DynamicPostureMonitor/DynamicPostureMonitor.ino` | Arduino code: reads the sensors and sends the data | Upload with the Arduino IDE |
-| `DynamicPostureMonitor.py` | **Main file.** Records data and makes the neck and gyro graphs | `python3 DynamicPostureMonitor.py` |
-| `DynamicPostureDataCollectionFunction.py` | Collects data over MQTT and saves CSV files | Run by the main file |
-| `RollCalculationFunction.py` | Turns accelerometer data into a roll angle | Run by the main file |
-| `DisplayPosture...Function.py`, `gyro_graph.py` | Neck and gyroscope graphs | Run by the main file |
-| `dynamicSQL.ipynb` | Builds the SQLite database from the CSV files | Open in Jupyter / VS Code → **Run All** |
-| `posture_graphs.py` | Leg and pelvis graphs from the database | `python3 posture_graphs.py` |
-| `CalibrationDataRoll/`, `data_recorded/` | Recorded data | – |
+| File | What it does |
+|---|---|
+| DynamicPostureMonitor/DynamicPostureMonitor.ino | Arduino code: reads the sensors and sends the data |
+| DynamicPostureMonitor.py | Main file. Records data and makes the neck and gyro graphs |
+| DynamicPostureDataCollectionFunction.py | Collects data over MQTT and saves CSV files |
+| RollCalculationFunction.py | Turns accelerometer data into a roll angle |
+| DisplayPosture...Function.py, gyro_graph.py | Neck and gyroscope graphs |
+| dynamicSQL.ipynb | Builds the SQLite database from the CSV files |
+| posture_graphs.py | Leg and pelvis graphs from the database |
+| CalibrationDataRoll/, data_recorded/ | Recorded data |
 
 
 ## Instructions
