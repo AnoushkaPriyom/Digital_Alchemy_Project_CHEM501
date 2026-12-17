@@ -134,7 +134,7 @@ No. It checks each recording first and skips any that are already saved.
 3. **Where do I put my WiFi details?**
 In `DynamicPostureMonitor/arduino_secrets.h`. This file is not on GitHub, so you need to create it yourself.
 
-4.**Why was the gyroscope used for the leg, and the accelerometer for the neck and pelvis?**
+4. **Why was the gyroscope used for the leg, and the accelerometer for the neck and pelvis?**
 The accelerometer measures tilt, which changes when the neck or back leans. The leg's tilt barely changed between postures, but how much it moved did, and that is what the gyroscope measures.
 
 5. **How do I change how long a recording lasts?**
