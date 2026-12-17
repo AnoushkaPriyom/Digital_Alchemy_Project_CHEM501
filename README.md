@@ -129,17 +129,17 @@ Accelerometer reading 2 received: [1019.  -16. 4093.  136.]
 Gyroscope reading 2 received: [1.019e+03 0.000e+00 0.000e+00 1.000e+00]
 ```
 2. **Will running the database notebook twice save everything twice?**
-No. It checks each recording first and skips any that are already saved.
+- No. It checks each recording first and skips any that are already saved.
 
 3. **Where do I put my WiFi details?**
-In `DynamicPostureMonitor/arduino_secrets.h`. This file is not on GitHub, so you need to create it yourself.
+- In `DynamicPostureMonitor/arduino_secrets.h`. This file is not on GitHub, so you need to create it yourself.
 
 4. **Why was the gyroscope used for the leg, and the accelerometer for the neck and pelvis?**
-The accelerometer measures tilt, which changes when the neck or back leans. The leg's tilt barely changed between postures, but how much it moved did, and that is what the gyroscope measures.
+- The accelerometer measures tilt, which changes when the neck or back leans. The leg's tilt barely changed between postures, but how much it moved did, and that is what the gyroscope measures.
 
 5. **How do I change how long a recording lasts?**
-Change `collection_duration` in `DynamicPostureMonitor.py`. The Arduino takes 1 reading per second, so `200` = 200 seconds.
+- Change `collection_duration` in `DynamicPostureMonitor.py`. The Arduino takes 1 reading per second, so `200` = 200 seconds.
 
 6. **Do I need the Arduino to see the graphs?**
-No. The recorded data is already in the repo. Run `dynamicSQL.ipynb`, then `python3 posture_graphs.py`.
+- No. The recorded data is already in the repo. Run `dynamicSQL.ipynb`, then `python3 posture_graphs.py`.
 
