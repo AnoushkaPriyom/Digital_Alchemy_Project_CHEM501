@@ -3,3 +3,4 @@ numpy
 SQlite
 pandas
 paho-mqtt
+jupyter
