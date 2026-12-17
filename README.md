@@ -94,6 +94,22 @@ jupyter notebook dynamicSQL.ipynb
 - **Leg:** Moving 2.5% of the time in perfect posture, 35.5% in OK and 80% in bad (moving = faster than 10°/s). Walking and sitting were easy to tell apart.
 - **Pelvis:** The angle jumps whenever the position was shifted or adjusted.
 
+## If it doesn't work
+
+| Problem | What to do |
+|---|---|
+| `ModuleNotFoundError: No module named ...` | Install the missing package, e.g. `pip install pandas` |
+| `FileNotFoundError` | Run the command from the project folder (`cd Digital_Alchemy_Project_CHEM501`) and check the file is in the right folder |
+| `no such table` | The database hasn't been built yet. Run `dynamicSQL.ipynb` first |
+| `ImportError: cannot import name ...` | Your files are out of date. Run `git pull` to get the latest versions |
+| Arduino Serial Monitor shows only dots `....` | It can't connect to WiFi. Check the name and password in `arduino_secrets.h`, and use a 2.4 GHz network or hotspot |
+| `MQTT connection failed` | Check the broker address in `arduino_secrets.h` and that port `1883` is not blocked |
+| Python waits but no data arrives | Press the reset button on the MKR, wait for "Waiting for Python to start collection" in the Serial Monitor, then run again |
+| Data looks mixed up or random | Another device may be using the same MQTT topics. Give the topics unique names in both the `.ino` file and the Python collection file |
+| Lots of zeros at the start | The sensor started before WiFi was ready. Wait a few seconds after connecting before recording |
+| A graph window opens and the code stops | Close the graph window and the next one will appear |
+| `MISSING` in `dynamicSQL.ipynb` | A file name in the `data_files` list is spelt wrong (capital letters count) |
+
 ## Frequently Asked Questions
 
 1. **The DynamicPostureMonitor.py code is running, but data is not being collected. Why?** <br />
