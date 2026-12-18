@@ -114,12 +114,12 @@ jupyter notebook dynamicSQL.ipynb
 
 1. **The DynamicPostureMonitor.py code is running, but data is not being collected. Why?** <br />
 
-If one sees:
+- If one sees:
 ```
 Starting data collection:
 Collecting data 20 seconds
 ```
-but no data is being collected, check that the Arduino is connected to the WiFi source. Once connected to WiFi, data collection should proceed:
+- but no data is being collected, check that the Arduino is connected to the WiFi source. Once connected to WiFi, data collection should proceed:
 ```
 Starting data collection:
 Collecting data 20 seconds
