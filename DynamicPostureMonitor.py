@@ -3,7 +3,7 @@
 #Install paho-mqtt if not installed already.
 #pip install paho-mqtt
 
-#SET FILENAME AND COLLECTION DURATION BEFORE RUNNING THE CODE.
+#SET FILENAME AND COLLECTION DURATION BEFORE RUNNING THE CODE! Add 'body_part' and 'posture' for additional detail about the data.
 
 #This is the main function with code that will request and collect the accelerometer and gyroscope data from Arduino. 
 from DynamicPostureDataCollectionFunction import DynamicPostureDataCollection
