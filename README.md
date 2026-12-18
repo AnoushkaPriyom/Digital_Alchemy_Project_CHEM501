@@ -6,9 +6,9 @@ Digital_Alchemy_Project_CHEM501
 
 A wearable posture monitor. A Nicla Sense ME sensor on the neck, pelvis or leg measures roll (accelerometer) and rotation speed (gyroscope). An Arduino MKR WiFi 1010 sends the readings to Python over MQTT. Python saves them as CSV files, stores them in an SQLite database, and plots the results.
 
-////
+```
 Sensor → Arduino → MQTT → Python → CSV → SQLite database → graphs
-////
+```
 
 # Setup
 
