@@ -47,12 +47,11 @@ To clone the repository:
 3. Copy and paste the link to the GitHub repository (https://github.com/AnoushkaPriyom/Digital_Alchemy_Project_CHEM501.git) and select a folder to store it in.
 4. Press Clone
 
-## How to run each file
+## How to run the files
 
 ```bash
 python3 DynamicPostureMonitor.py
 python3 DynamicPostureDataCollectionFunction.py
-python3 RollCalculationFunction.py
 python3 DisplayPostureDataFunction.py
 python3 DisplayPostureCalibrationDataFunction.py
 python3 gyro_graph.py
