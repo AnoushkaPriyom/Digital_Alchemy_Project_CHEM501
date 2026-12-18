@@ -142,3 +142,13 @@ Gyroscope reading 2 received: [1.019e+03 0.000e+00 0.000e+00 1.000e+00]
 6. **Do I need the Arduino to see the graphs?**
 - No. The recorded data is already in the repo. Run `dynamicSQL.ipynb`, then `python3 posture_graphs.py`.
 
+## Author Contribution Statement 
+The project was worked on by Anoushka Priyom and Laura Kownacka.
+
+**Author contributions:**
+
+Laura Kownacka - DisplayPostureCalibrationDataFunction.py, DisplayPostureDataFunction.py, RollCalculationFunction.py
+
+Anoushka Priyom - dynamicSQL.ipynb, gyro_graph.py, posture_graphs.py
+
+Both authors contributed to - DynamicPostureMonitor.ino code, DynamicPostureDataCollectionFunction.py, DynamicPostureMonitor.py, the GitHub page, data collection.
