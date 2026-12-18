@@ -49,16 +49,23 @@ To clone the repository:
 
 ## How to run each file
 
-```bash
-python3 DynamicPostureMonitor.py
-python3 DynamicPostureDataCollectionFunction.py
-python3 RollCalculationFunction.py
-python3 DisplayPostureDataFunction.py
-python3 DisplayPostureCalibrationDataFunction.py
-python3 gyro_graph.py
-python3 posture_graphs.py
-jupyter notebook dynamicSQL.ipynb
-```
+Run the files in this order. The database must be built first.
+
+| Order | Command | What happens | Needs Arduino? |
+|---|---|---|---|
+| 1 | `pip install -r requirements.txt` | Installs the Python packages (only the first time) | No |
+| 2 | Open `dynamicSQL.ipynb` → **Run All** | Builds the database `DynamicPostureData.db` from the CSV files | No |
+| 3 | `python3 posture_graphs.py` | Makes the leg and pelvis graphs | No |
+| 4 | `python3 DynamicPostureMonitor.py` | Records new data, then makes the neck and gyroscope graphs | **Yes** |
+
+**Without the Arduino**, `DynamicPostureMonitor.py` will show "Collecting data" and wait. Press `Ctrl+C` to stop it.
+
+**These files only contain functions** and do nothing when run on their own. They are used by `DynamicPostureMonitor.py`:
+- `DynamicPostureDataCollectionFunction.py`
+- `RollCalculationFunction.py`
+- `DisplayPostureDataFunction.py`
+- `DisplayPostureCalibrationDataFunction.py`
+- `gyro_graph.py`
 
 ## Files
 
