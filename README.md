@@ -61,12 +61,12 @@ Run the files in this order. The database must be built first.
 **Without the Arduino**, `DynamicPostureMonitor.py` will show "Collecting data" and wait. Press `Ctrl+C` to stop it.
 
 **These files only contain functions** and do nothing when run on their own. They are used by `DynamicPostureMonitor.py`:
+
 - `DynamicPostureDataCollectionFunction.py`
 - `RollCalculationFunction.py`
 - `DisplayPostureDataFunction.py`
 - `DisplayPostureCalibrationDataFunction.py`
 - `gyro_graph.py`
-
 
 ## Testing each function without the Arduino
 
@@ -78,8 +78,6 @@ Run these in the Terminal from the project folder. They use data already saved i
 | Neck posture graph | Sorts a 30-minute neck recording into postures | A PNG file in the folder |
 | Gyroscope graph | Plots the leg's rotation speed | A graph window |
 | Roll calculation | Turns accelerometer data into an angle | A new `ROLL_` CSV file |
-
-**Commands:**
 
 ```bash
 # Neck calibration graph
@@ -97,6 +95,8 @@ python3 -c "import pandas as pd; from RollCalculationFunction import RollCalcula
 ```
 
 `DynamicPostureDataCollectionFunction.py` needs live data from the Arduino, so it cannot be tested this way.
+
+
 ## Files
 
 | File | What it does |
