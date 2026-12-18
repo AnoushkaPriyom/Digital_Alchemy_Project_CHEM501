@@ -37,7 +37,7 @@ def DisplayPostureData(roll_values_acc, roll_data, filename):
         else:
             return "extra_bad"
 
-    #Empty lists are created to store all the time and roll values for each postire category.
+    #Empty lists are created to store all the time and roll values for each posture category.
     perfect_time = []
     perfect_roll = []
 
@@ -63,8 +63,8 @@ def DisplayPostureData(roll_values_acc, roll_data, filename):
         posture = categorise_roll(roll_values_acc[i])
 
         if posture == "leaning_back":
-            leaning_back_time.append(roll_data['Time (ms)'].iloc[i])
-            leaning_back_roll.append(roll_values_acc[i])
+            leaning_back_time.append(roll_data['Time (ms)'].iloc[i]) #iloc[i] denotes the time value at the current position [i].
+            leaning_back_roll.append(roll_values_acc[i]) #[i] denotes the current positon in the list
 
         elif posture == "extra_perfect":
             extra_perfect_time.append(roll_data['Time (ms)'].iloc[i])
@@ -87,7 +87,7 @@ def DisplayPostureData(roll_values_acc, roll_data, filename):
             extra_bad_roll.append(roll_values_acc[i])
 
     #calculate the amount of readings in each category as a percentage.
-    total = len(roll_values_acc)
+    total = len(roll_values_acc) #set the total to equal the length of the entire reading
     percentage_leaning_back = (len(leaning_back_roll) / total) * 100
     percentage_extra_perfect = (len(extra_perfect_roll) / total) * 100
     percentage_perfect = (len(perfect_roll) / total) * 100
