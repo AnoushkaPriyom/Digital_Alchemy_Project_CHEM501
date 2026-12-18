@@ -84,7 +84,7 @@ python3 gyro_graph.py
 python3 posture_graphs.py
 jupyter notebook dynamicSQL.ipynb
 ```
-**`DynamicPostureMonitor.py` runs everything in one go:** it collects the data, calculates the roll angle, and makes the neck, gyroscope, pelvis and leg graphs.
+**`DynamicPostureMonitor.py` runs everything in one go:** it collects the data, calculates the roll angle, and makes the neck, gyroscope, pelvis and leg graphs. .csv and .png files will be saved and can be found in the same folder as the code.
 
 
 ## Results
