@@ -67,6 +67,36 @@ Run the files in this order. The database must be built first.
 - `DisplayPostureCalibrationDataFunction.py`
 - `gyro_graph.py`
 
+
+## Testing each function without the Arduino
+
+Run these in the Terminal from the project folder. They use data already saved in the repo.
+
+| Function | What it does | What you will see |
+|---|---|---|
+| Neck calibration graph | Plots perfect, OK and bad neck posture | A graph window |
+| Neck posture graph | Sorts a 30-minute neck recording into postures | A PNG file in the folder |
+| Gyroscope graph | Plots the leg's rotation speed | A graph window |
+| Roll calculation | Turns accelerometer data into an angle | A new `ROLL_` CSV file |
+
+**Commands:**
+
+```bash
+# Neck calibration graph
+python3 -c "from DisplayPostureCalibrationDataFunction import DisplayPostureCalibrationData; DisplayPostureCalibrationData()"
+
+# Neck posture graph
+python3 -c "import pandas as pd; from DisplayPostureDataFunction import DisplayPostureData; r = pd.read_csv('CalibrationDataRoll/ROLL_MEASUREMENT_1_1800.csv'); DisplayPostureData(r['Roll (degrees)'].values, r, 'test_neck')"
+
+# Gyroscope graph
+python3 -c "import pandas as pd; from gyro_graph import GyroscopeGraph; GyroscopeGraph(pd.read_csv('data_recorded/BAD_leg_gyr_200.csv'))"
+
+# Roll calculation (copy the CSV into the main folder first)
+cp data_recorded/perfect_leg_acc_200.csv .
+python3 -c "import pandas as pd; from RollCalculationFunction import RollCalculation; RollCalculation(pd.read_csv('perfect_leg_acc_200.csv'), 'perfect_leg')"
+```
+
+`DynamicPostureDataCollectionFunction.py` needs live data from the Arduino, so it cannot be tested this way.
 ## Files
 
 | File | What it does |
