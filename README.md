@@ -47,7 +47,7 @@ To clone the repository:
 3. Copy and paste the link to the GitHub repository (https://github.com/AnoushkaPriyom/Digital_Alchemy_Project_CHEM501.git) and select a folder to store it in.
 4. Press Clone
 
-## How to run the files
+## Terminal commands
 
 ```bash
 python3 DynamicPostureMonitor.py
@@ -58,6 +58,7 @@ python3 gyro_graph.py
 python3 posture_graphs.py
 jupyter notebook dynamicSQL.ipynb
 ```
+**`DynamicPostureMonitor.py` runs everything in one go:** it collects the data, calculates the roll angle, and makes the neck, gyroscope, pelvis and leg graphs.
 
 ## Files
 
