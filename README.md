@@ -66,7 +66,7 @@ To clone the repository:
 1. **Upload** `DynamicPostureMonitor.ino` to the MKR, then connect it to a battery and make sure a WiFi source is available. WiFi details will need to be added to an arduino_secrets.h file and stored in the same folder as the DynamicPostureMonitor.ino file.
 2. **Attach** the box firmly to the neck, pelvis or leg (vertical, wire pointing up). Tape may be used.
 3. **Setup** the SQL Database by running the `dynamicSQL.ipynb` file. 
-4. **Record:** set `filename` and `collection_duration` (readings, 1 per second) in `DynamicPostureMonitor.py`, then run `python3 DynamicPostureMonitor.py` in the terminal. Alternatively, a Jupyter notebook can be used to run the code.
+4. **Record:** set `filename` and `collection_duration` (readings, 1 per second) in `DynamicPostureMonitor.py`, then run `python3 DynamicPostureMonitor.py` in the terminal. .csv and .png files will be saved in the same folder as the code. Alternatively, a Jupyter notebook can be used to run the code an view the plots.
 5. **Database:** add the new recording to `dynamicSQL.ipynb` and click **Run All**. This makes `DynamicPostureData.db` (a metadata table plus accelerometer, gyroscope and roll tables, linked by `experiment_id`).
 6. **Adding a new recording**
 - Move the new CSV files (`_acc_`, `_gyr_` and `ROLL_`) into `data_recorded/`.
